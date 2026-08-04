@@ -3,444 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apple of Fortune - 1xBet Exact Match</title>
+    <title>Apple of Fortune - لعبة التفاحة</title>
     <style>
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; user-select: none; }
-        body { 
-            /* خلفية الغابة الأصلية المطابقة للصورة */
-            background: radial-gradient(circle at center, #1b4d3e 0%, #081c14 100%); 
-            color: #ffffff; 
-            margin: 0; 
-            padding: 8px; 
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body {
+            background: radial-gradient(circle, #1a2e1a 0%, #0d1a0d 100%);
+            color: #ffffff;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
+            padding: 10px;
         }
-        
-        /* شريط الرصيد العلوي */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .card {
+            background: rgba(20, 30, 20, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
             width: 100%;
-            max-width: 360px;
-            background: rgba(15, 25, 20, 0.85);
-            padding: 8px 12px;
+            max-width: 420px;
+            border: 1px solid #2e4d2e;
+            text-align: center;
+        }
+        h2 { margin-bottom: 15px; color: #4CAF50; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0d1a0d;
+            border: 1px solid #333;
             border-radius: 8px;
-            margin-bottom: 8px;
-            font-size: 14px;
-            border: 1px solid #1e3f30;
+            color: #fff;
+            font-size: 16px;
         }
-        .balance-val { color: #2ecc71; font-weight: bold; }
-
-        /* حاوية اللعبة */
-        .game-wrapper {
-            position: relative;
+        button {
             width: 100%;
-            max-width: 360px;
-            background: rgba(10, 24, 18, 0.7);
-            border: 1px solid #224a35;
-            border-radius: 12px;
-            padding: 10px;
-            box-shadow: inset 0 0 25px rgba(0,0,0,0.9);
-        }
-
-        .game-container {
-            display: flex;
-            flex-direction: row;
-            gap: 6px;
-        }
-
-        /* عمود المضاعفات */
-        .multipliers {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 50px;
-        }
-        .mult-box {
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: bold;
-            color: #6b8c7c;
-            background: rgba(8, 20, 15, 0.6);
-            border: 1px solid #193829;
-            border-radius: 4px;
-        }
-        .mult-box.active { color: #f1c40f; background: rgba(241, 196, 15, 0.2); border-color: #f1c40f; font-size: 12px; }
-
-        /* شبكة الدوائر الخشبية المطابقة للصورة */
-        #game-board { 
-            display: grid; 
-            grid-template-columns: repeat(5, 1fr); 
-            gap: 5px; 
-            flex-grow: 1;
-        }
-        .cell { 
-            /* لون وتصميم الخشب الدائري المطابق للتطبيق */
-            background: radial-gradient(circle, #b87d4b 0%, #704423 100%);
-            border: 2px solid #422612;
-            border-radius: 50%;
-            aspect-ratio: 1;
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            font-size: 18px; 
-            cursor: pointer; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.25);
-            position: relative;
-        }
-        /* تفاصيل نقشة الخشب على الدائرة */
-        .cell::after {
-            content: '';
-            position: absolute;
-            width: 82%;
-            height: 82%;
-            border: 1px dashed rgba(40, 20, 5, 0.3);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .cell.active { 
-            border-color: #2ecc71; 
-            box-shadow: 0 0 10px #2ecc71, inset 0 2px 4px rgba(255,255,255,0.4);
-        }
-        .cell.disabled { pointer-events: none; opacity: 0.35; filter: grayscale(50%); }
-        .cell.good { background: radial-gradient(circle, #2ecc71 0%, #1e8449 100%); border-color: #145a32; }
-        .cell.bad { background: radial-gradient(circle, #e74c3c 0%, #943126 100%); border-color: #641e16; }
-
-        /* لوحة التحكم السفلية */
-        .control-panel {
-            width: 100%;
-            max-width: 360px;
-            background: rgba(15, 25, 20, 0.9);
-            border: 1px solid #1e3f30;
-            border-radius: 10px;
-            padding: 10px;
-            margin-top: 8px;
-        }
-
-        .bet-input-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #081610;
-            border: 1px solid #1b3829;
-            border-radius: 6px;
-            padding: 4px 8px;
-            margin-bottom: 6px;
-        }
-        .bet-input-row input {
-            background: transparent;
+            padding: 12px;
+            margin: 8px 0;
+            background: #4CAF50;
             border: none;
+            border-radius: 8px;
             color: white;
             font-size: 16px;
             font-weight: bold;
-            width: 50%;
-            outline: none;
-            text-align: right;
+            cursor: pointer;
+            transition: 0.3s;
         }
-        .bet-currency { color: #f1c40f; font-size: 13px; font-weight: bold; }
-
-        .quick-buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-            margin-bottom: 8px;
+        button:hover { background: #45a049; }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #fff;
+            color: #333;
+            margin-top: 8px;
         }
-        .q-btn {
-            background: #193628;
-            border: 1px solid #27523c;
-            color: #a3c1b2;
-            padding: 6px 0;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
+        .apple-btn { background: #000; color: #fff; border: 1px solid #444; }
+        .toggle-link {
+            margin-top: 12px;
+            color: #aaa;
+            font-size: 14px;
             cursor: pointer;
         }
-        .q-btn:active { background: #27523c; }
-
-        .btn-action {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
+        .toggle-link span { color: #4CAF50; text-decoration: underline; }
+        
+        /* لوحة التحكم واللعبة */
+        .hidden { display: none !important; }
+        .admin-panel {
+            background: rgba(40, 20, 20, 0.9);
+            border: 1px solid #ff4444;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .balance-box {
+            font-size: 20px;
+            color: #FFD700;
+            margin-bottom: 15px;
             font-weight: bold;
-            cursor: pointer;
-            text-align: center;
         }
-        .btn-bet { background: #27ae60; color: white; box-shadow: 0 3px 0 #1e8449; }
-        .btn-bet:active { transform: translateY(2px); box-shadow: 0 1px 0 #1e8449; }
-
-        .btn-cashout { background: #f39c12; color: white; display: none; box-shadow: 0 3px 0 #d68910; }
-        .btn-cashout:active { transform: translateY(2px); box-shadow: 0 1px 0 #d68910; }
-
-        .limits-text {
-            font-size: 10px;
-            color: #6b8c7c;
-            text-align: center;
-            margin-top: 5px;
-        }
-
-        #message { margin-top: 8px; font-weight: bold; font-size: 13px; text-align: center; min-height: 18px; }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <span>الرصيد:</span>
-        <span class="balance-val"><span id="balance">90000.00</span> ج.م</span>
-    </div>
-    
-    <div class="game-wrapper">
-        <div class="game-container">
-            <div class="multipliers" id="multipliers-col"></div>
-            <div id="game-board"></div>
+    <!-- صفحة تسجيل الدخول / إنشاء الحساب -->
+    <div id="auth-screen" class="card">
+        <h2 id="form-title">تسجيل الدخول</h2>
+        <input type="text" id="username" placeholder="اسم المستخدم (مثال: qusai8888)">
+        <input type="password" id="password" placeholder="كلمة المرور">
+        <button onclick="handleLogin()">دخول</button>
+
+        <div style="margin: 10px 0; color: #666; font-size: 13px;">أو المتابعة باستخدام</div>
+        <button class="social-btn" onclick="socialLogin('Google')">🌐 جوجل (Google)</button>
+        <button class="social-btn apple-btn" onclick="socialLogin('Apple')">🍏 أبل (Apple)</button>
+
+        <div class="toggle-link" onclick="toggleMode()">
+            <span id="toggle-text">ليس لديك حساب؟ اعمل حساب جديد</span>
         </div>
     </div>
 
-    <div class="control-panel">
-        <div class="bet-input-row">
-            <input type="number" id="betAmount" value="10" min="1">
-            <span class="bet-currency">ج.م</span>
-        </div>
+    <!-- شاشة اللعبة ولوحة الأدمن -->
+    <div id="game-screen" class="card hidden">
+        <h2 id="welcome-msg">مرحباً بك!</h2>
         
-        <div class="quick-buttons">
-            <button class="q-btn" onclick="setMultiplier(0.5)">X½</button>
-            <button class="q-btn" onclick="setMultiplier(2)">X2</button>
-            <button class="q-btn" onclick="setMin()">MIN</button>
-            <button class="q-btn" onclick="setMax()">MAX</button>
+        <!-- لوحة تحكم الأدمن (تظهر حصرياً لـ qusai8888) -->
+        <div id="admin-section" class="admin-panel hidden">
+            <h3 style="color: #ff6b6b; margin-top: 0;">🛠️ لوحة تحكم الأدمن (قسّاي)</h3>
+            <p style="font-size: 13px; color: #ddd;">أنت تتحكم في رصيد وحسابات اللعبة بالكامل.</p>
+            <button style="background: #d9534f;" onclick="boostBalance()">زيادة رصيد الحساب إلى مليون 💰</button>
         </div>
 
-        <button id="btnBet" class="btn-action btn-bet" onclick="placeBet()">العب</button>
-        <button id="btnCashout" class="btn-action btn-cashout" onclick="cashOut()">سحب الأرباح (<span id="winAmount">0</span> ج.م)</button>
+        <div class="balance-box">الرصيد: <span id="user-balance">90,000</span> ج.م 🍏</div>
+        <p style="color: #4CAF50; font-size: 14px;">⚖️ النسخة الترفيهية الافتراضية (حلال 100% بدون أموال حقيقية)</p>
         
-        <div class="limits-text">من ج.م 10 - إلى ج.م 64,725.44</div>
+        <div style="background: #0d1a0d; padding: 20px; border-radius: 10px; border: 1px dashed #4CAF50; margin: 15px 0;">
+            <p>🌳 تفاحة الغابة جاهزة! اختر التفاحة السليمة واصعد للمضاعفات.</p>
+            <button onclick="playGame()">إلعب جولة جديدة 🚀</button>
+        </div>
+
+        <button style="background: #555;" onclick="logout()">تسجيل الخروج</button>
     </div>
-    
-    <div id="message">اختر قيمة الرهان واضغط "العب" للبدء</div>
 
     <script>
-        const levels = [
-            { bad: 1, mult: 1.23 },
-            { bad: 1, mult: 1.54 },
-            { bad: 1, mult: 1.93 },
-            { bad: 1, mult: 2.41 },
-            { bad: 2, mult: 4.02 },
-            { bad: 2, mult: 6.71 },
-            { bad: 2, mult: 11.18 },
-            { bad: 3, mult: 27.95 },
-            { bad: 3, mult: 69.88 },
-            { bad: 4, mult: 349.38 }
-        ];
+        let isLoginMode = true;
+        let currentBalance = 90000;
 
-        const ROWS = 10;
-        const COLS = 5;
-        
-        let balance = 90000;
-        let currentBet = 10;
-        let currentWin = 0;
-        let currentRowIndex = 0;
-        let gameActive = false;
-        let gridData = [];
-
-        const board = document.getElementById('game-board');
-        const multCol = document.getElementById('multipliers-col');
-        const balanceEl = document.getElementById('balance');
-        const winAmountEl = document.getElementById('winAmount');
-        const btnBet = document.getElementById('btnBet');
-        const btnCashout = document.getElementById('btnCashout');
-        const betInput = document.getElementById('betAmount');
-        const messageEl = document.getElementById('message');
-
-        function drawBoard() {
-            board.innerHTML = '';
-            multCol.innerHTML = '';
-            
-            for (let r = ROWS - 1; r >= 0; r--) {
-                let multDiv = document.createElement('div');
-                multDiv.classList.add('mult-box');
-                multDiv.id = `mult-${r}`;
-                multDiv.innerText = `${levels[r].mult}x`;
-                multCol.appendChild(multDiv);
-
-                for (let c = 0; c < COLS; c++) {
-                    let cell = document.createElement('div');
-                    cell.classList.add('cell', 'disabled');
-                    cell.dataset.row = r;
-                    cell.dataset.col = c;
-                    cell.onclick = () => handleCellClick(r, c);
-                    board.appendChild(cell);
-                }
-            }
+        function toggleMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('form-title').innerText = isLoginMode ? "تسجيل الدخول" : "إنشاء حساب جديد";
+            document.getElementById('toggle-text').innerText = isLoginMode ? "ليس لديك حساب؟ اعمل حساب جديد" : "لديك حساب بالفعل؟ سجل دخولك";
         }
 
-        function setMultiplier(val) {
-            let valInput = parseFloat(betInput.value) || 10;
-            if(val === 0.5) valInput = Math.max(10, valInput / 2);
-            if(val === 2) valInput = valInput * 2;
-            betInput.value = valInput;
-        }
+        function handleLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
 
-        function setMin() { betInput.value = 10; }
-        function setMax() { betInput.value = Math.min(balance, 64725.44); }
-
-        function placeBet() {
-            let bet = parseFloat(betInput.value);
-            if (isNaN(bet) || bet < 10 || bet > balance) {
-                showMessage("المبلغ غير صحيح أو الرصيد غير كافٍ!", "#e74c3c");
+            if(!user || !pass) {
+                alert("الرجاء إدخال اسم المستخدم وكلمة المرور!");
                 return;
             }
 
-            balance -= bet;
-            updateBalance();
-            
-            currentBet = bet;
-            currentWin = 0;
-            currentRowIndex = 0;
-            gameActive = true;
-            
-            btnBet.style.display = "none";
-            btnCashout.style.display = "block";
-            btnCashout.disabled = true;
-            btnCashout.style.opacity = "0.4";
-            winAmountEl.innerText = "0";
-
-            showMessage("اختر دائرة من الصف السفلي", "#ffffff");
-            generateGridData();
-            updateBoardVisuals();
-        }
-
-        function generateGridData() {
-            gridData = [];
-            for (let r = 0; r < ROWS; r++) {
-                let rowData = Array(COLS).fill('good');
-                let badCount = levels[r].bad;
-                
-                let placedBad = 0;
-                while(placedBad < badCount) {
-                    let randIndex = Math.floor(Math.random() * COLS);
-                    if (rowData[randIndex] === 'good') {
-                        rowData[randIndex] = 'bad';
-                        placedBad++;
-                    }
-                }
-                gridData[r] = rowData;
-            }
-            
-            document.querySelectorAll('.cell').forEach(c => {
-                c.innerHTML = '';
-                c.className = 'cell disabled';
-            });
-            document.querySelectorAll('.mult-box').forEach(m => m.classList.remove('active'));
-        }
-
-        function handleCellClick(r, c) {
-            if (!gameActive || r !== currentRowIndex) return;
-
-            const cell = document.querySelector(`.cell[data-row='${r}'][data-col='${c}']`);
-            const type = gridData[r][c];
-
-            if (type === 'good') {
-                cell.innerHTML = '🍏';
-                cell.classList.add('good');
-                
-                currentWin = (currentBet * levels[r].mult).toFixed(2);
-                winAmountEl.innerText = currentWin;
-                
-                btnCashout.disabled = false;
-                btnCashout.style.opacity = "1";
-
-                currentRowIndex++;
-                
-                if (currentRowIndex >= ROWS) {
-                    gameActive = false;
-                    showMessage("مبروك! قفلت اللعبة بالكامل! 🏆", "#2ecc71");
-                    revealAll();
-                } else {
-                    showMessage("ممتاز! اصعد للصف التالي أو اسحب أرباحك", "#ffffff");
-                    updateBoardVisuals();
-                }
+            // التحقق من حساب الأدمن الخاص بك
+            if(user === "qusai8888" && pass === "Roma777") {
+                alert("أهلاً بك يا أدمن (قسّاي)! تم تفعيل لوحة التحكم.");
+                document.getElementById('admin-section').classList.remove('hidden');
+                currentBalance = 500000; // رصيد خاص للأدمن
             } else {
-                cell.innerHTML = '🍎'; // تفاحة حمراء مأكولة
-                cell.classList.add('bad');
-                gameActive = false;
-                currentWin = 0;
-                
-                showMessage("خسارة! وقعت في التفاحة المأكولة 😢", "#e74c3c");
-                resetButtons();
-                revealAll();
+                document.getElementById('admin-section').classList.add('hidden');
+                currentBalance = 90000;
             }
+
+            document.getElementById('welcome-msg').innerText = `أهلاً بك، ${user}! 🍎`;
+            document.getElementById('user-balance').innerText = currentBalance.toLocaleString();
+
+            // إخفاء شاشة الدخول وإظهار اللعبة
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
         }
 
-        function cashOut() {
-            if (!gameActive && currentWin == 0) return;
-            
-            balance += parseFloat(currentWin);
-            updateBalance();
-            
-            gameActive = false;
-            showMessage(`تم سحب الأرباح بنجاح: ${currentWin} ج.م 🎉`, "#f1c40f");
-            resetButtons();
-            revealAll();
+        function socialLogin(provider) {
+            alert(`تم الاتصال بنجاح عبر حساب ${provider}!`);
+            document.getElementById('admin-section').classList.add('hidden');
+            document.getElementById('welcome-msg').innerText = `أهلاً بك (مستخدم ${provider})! 🍏`;
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
         }
 
-        function updateBoardVisuals() {
-            document.querySelectorAll('.cell').forEach(cell => {
-                let r = parseInt(cell.dataset.row);
-                if (r === currentRowIndex && gameActive) {
-                    cell.classList.remove('disabled');
-                    cell.classList.add('active');
-                } else {
-                    cell.classList.remove('active');
-                    if (r > currentRowIndex || !gameActive) {
-                        cell.classList.add('disabled');
-                    }
-                }
-            });
-
-            document.querySelectorAll('.mult-box').forEach(m => m.classList.remove('active'));
-            if (gameActive && currentRowIndex < ROWS) {
-                document.getElementById(`mult-${currentRowIndex}`).classList.add('active');
-            }
+        function boostBalance() {
+            currentBalance = 1000000;
+            document.getElementById('user-balance').innerText = currentBalance.toLocaleString();
+            alert("تم شحن رصيد الأدمن بنجاح إلى مليون 💰🔥");
         }
 
-        function revealAll() {
-            document.querySelectorAll('.cell').forEach(cell => {
-                let r = parseInt(cell.dataset.row);
-                let c = parseInt(cell.dataset.col);
-                if (cell.innerHTML === '') {
-                    if (gridData[r][c] === 'bad') {
-                        cell.innerHTML = '🍎';
-                        cell.style.opacity = "0.5";
-                    } else {
-                        cell.innerHTML = '🍏';
-                        cell.style.opacity = "0.5";
-                    }
-                }
-            });
+        function playGame() {
+            alert("جاري بدء جولة لعبة التفاحة الحماسية... بالتوفيق!");
         }
 
-        function resetButtons() {
-            btnBet.style.display = "block";
-            btnCashout.style.display = "none";
+        function logout() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
         }
-
-        function updateBalance() {
-            balanceEl.innerText = balance.toFixed(2);
-        }
-
-        function showMessage(msg, color) {
-            messageEl.innerText = msg;
-            messageEl.style.color = color;
-        }
-
-        drawBoard();
     </script>
+
 </body>
 </html>
